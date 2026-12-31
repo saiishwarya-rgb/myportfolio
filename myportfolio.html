@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Muvva Sai Iswarya | IoT Engineer Portfolio</title>
+<meta name="claude:search" content="A one-page IoT engineering student portfolio on white with raspberry buttons. Visitors can try a simulated voice-controlled LED, then read about projects, skills, internship, education and certificates.">
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@600;700&family=Source+Sans+3:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light;--ink:#202536;--muted:#5d6478;--line:#e6e7ee;--brand:#b4235a;--soft:#fdf0f4;--led:#ffb000;
+box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+*,*::before,*::after{box-sizing:inherit;margin:0;padding:0}
+html{scroll-behavior:smooth;scroll-padding-top:calc(16px + env(safe-area-inset-top,0px))}
+body{background:#fff;color:var(--ink);font:400 18px/1.6 "Source Sans 3",system-ui,sans-serif}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);background:#fff;z-index:9}
+h1,h2,h3{font-family:Sora,system-ui,sans-serif;line-height:1.2}
+h1{font-size:clamp(2.2rem,5vw,3rem);letter-spacing:-.03em}
+h2{font-size:1.5rem;margin-bottom:28px}
+h3{font-size:1.1rem}
+a{color:var(--brand)}
+:focus-visible{outline:3px solid var(--led);outline-offset:3px}
+.page{max-width:1080px;margin:auto;padding:0 24px;display:grid;grid-template-columns:300px 1fr;gap:64px}
+aside{position:sticky;top:env(safe-area-inset-top,0px);align-self:start;padding:56px 0}
+aside p{color:var(--muted);margin-top:14px}
+nav{display:grid;gap:4px;margin:28px 0}
+nav a{color:var(--muted);text-decoration:none;font-weight:600;border-left:3px solid var(--line);padding:4px 14px;transition:.2s}
+nav a:hover,nav a.on{color:var(--brand);border-color:var(--brand);padding-left:20px}
+.actions{display:flex;flex-wrap:wrap;gap:10px}
+.btn{font:600 16px "Source Sans 3",system-ui,sans-serif;background:var(--brand);color:#fff;border:2px solid var(--brand);border-radius:999px;padding:8px 20px;text-decoration:none;cursor:pointer;transition:.2s}
+.btn:hover{transform:translateY(-2px);box-shadow:0 8px 18px #b4235a33}
+.btn.alt{background:#fff;color:var(--brand)}
+main{padding:56px 0;min-width:0}
+section{margin-bottom:72px}
+
+.demo{border:1px solid var(--line);border-radius:20px;padding:28px;text-align:center}
+.bulb{width:96px;height:96px;margin:20px auto;border-radius:50%;background:#eceef3;transition:.35s}
+.bulb.lit{background:var(--led);box-shadow:0 0 0 14px #ffb00033,0 0 60px 20px #ffb00066}
+.demo .actions{justify-content:center}
+.log{font:14px/1.7 ui-monospace,Consolas,monospace;text-align:left;background:#f6f7fa;border-radius:10px;padding:12px 16px;margin-top:18px;min-height:96px}
+.small{font-size:15px;color:var(--muted)}
+
+.trace{border-left:2px solid var(--line);position:relative}
+.trace::after{content:"";position:absolute;left:-5px;top:0;width:8px;height:8px;border-radius:50%;background:var(--brand);animation:signal 5s linear infinite}
+.item{position:relative;padding:0 0 40px 32px}
+.item:last-child{padding-bottom:0}
+.item::before{content:"";position:absolute;left:-8px;top:5px;width:14px;height:14px;border-radius:50%;background:#fff;border:3px solid var(--brand)}
+.stack{color:var(--brand);font-weight:600;font-size:16px;margin:4px 0 8px}
+.item ul{padding-left:18px}
+dl{display:grid;grid-template-columns:150px 1fr;border-top:1px solid var(--line)}
+dt,dd{padding:14px 0;border-bottom:1px solid var(--line)}
+dt{font-weight:600}
+.reveal{opacity:0;translate:0 24px}
+section{transition:opacity .6s,translate .6s}
+@keyframes signal{to{top:100%}}
+@media (max-width:800px){.page{grid-template-columns:1fr;gap:0}aside{position:static;padding:40px 0 0}nav{display:none}main{padding-top:40px}dl{grid-template-columns:1fr}dt{border:0;padding-bottom:0}dd{padding-top:2px}}
+@media (prefers-reduced-motion:reduce){*,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+<div class="page">
+<aside>
+  <h1>Muvva Sai Iswarya</h1>
+  <p>IoT student who connects sensors and boards to the web. Looking for an IoT Engineer role.</p>
+  <nav aria-label="Sections">
+    <a href="#projects">Projects</a><a href="#skills">Skills</a><a href="#experience">Experience</a><a href="#education">Education</a>
+  </nav>
+  <div class="actions" style="margin-top:20px">
+    <a class="btn" href="mailto:saiishwarya0863@gmail.com">Email me</a>
+    <a class="btn alt" href="https://github.com/saiishwarya-rgb" target="_blank" rel="noopener">GitHub</a>
+    <a class="btn alt" href="https://linkedin.com/in/sai-iswarya-79b07834a" target="_blank" rel="noopener">LinkedIn</a>
+  </div>
+</aside>
+
+<main>
+  <section class="demo" aria-labelledby="demo-title">
+    <h2 id="demo-title" style="margin:0">Try my voice-controlled LED</h2>
+    <p class="small">A browser simulation of my Arduino project. Tap a command.</p>
+    <div class="bulb" id="bulb" role="img" aria-label="LED is off"></div>
+    <div class="actions">
+      <button class="btn" type="button" data-cmd="on">Say “light on”</button>
+      <button class="btn alt" type="button" data-cmd="off">Say “light off”</button>
+    </div>
+    <div class="log" id="log" aria-live="polite">Waiting for a command…</div>
+  </section>
+
+  <section id="projects">
+    <h2>Projects</h2>
+    <div class="trace">
+      <article class="item">
+        <h3>Sustainable Rural Waste Management System</h3>
+        <p class="stack">ESP32, sensors, GPS, Python, SQL, HTML, CSS</p>
+        <ul>
+          <li>Prototype that monitors bin fill levels and stores the data in SQL.</li>
+          <li>Worked on location-based collection alerts and route-optimization logic.</li>
+          <li>Debugged sensor, connectivity and data-flow issues.</li>
+          <li>Built a farmer-facing web module for buying compost.</li>
+        </ul>
+      </article>
+      <article class="item">
+        <h3>Voice-Controlled LED System</h3>
+        <p class="stack">Arduino Uno, HC-05 Bluetooth, UART</p>
+        <p>Voice commands travel over Bluetooth and serial communication to switch an LED.</p>
+      </article>
+      <article class="item">
+        <h3>Market guide for farmers</h3>
+        <p class="stack">Smart India Hackathon</p>
+        <p>A website showing market demand, and when and where to sell crops in the nearest mandis.</p>
+      </article>
+    </div>
+  </section>
+
+  <section id="skills">
+    <h2>Skills</h2>
+    <dl>
+      <dt>Embedded and IoT</dt><dd>Arduino Uno, ESP32, HC-05, UART/Serial, sensor interfacing, hardware debugging, MQTT, HTTP</dd>
+      <dt>Programming</dt><dd>C, Java, SQL, Python (basics)</dd>
+      <dt>Web</dt><dd>HTML, CSS, JavaScript, React.js (basics), Node.js (basics)</dd>
+      <dt>Also</dt><dd>Problem solving, technical research, documentation</dd>
+    </dl>
+  </section>
+
+  <section id="experience">
+    <h2>Experience</h2>
+    <h3>Web Development Intern, InAmigos</h3>
+    <p>Tested websites to find and report issues, and developed a website that recommends project ideas with learning resources.</p>
+  </section>
+
+  <section id="education">
+    <h2>Education</h2>
+    <dl>
+      <dt>2024–2028</dt><dd>B.Tech CSE (IoT), Vasireddy Venkatadri Institute of Technology, Guntur</dd>
+      <dt>Certificates</dt><dd>Cloud Computing (NPTEL, IIT Kharagpur)<br>Social Networks (NPTEL, IIT Madras)<br>500 Problems Completion (CodeChef)<br>Claude AI Certification (Anthropic)</dd>
+      <dt>Workshop</dt><dd>Agentic AI</dd>
+      <dt>Coursework</dt><dd>Data Structures and Algorithms (C, Java), OOP (Java), Git and GitHub; self-learning Python, Pandas, NumPy and SQL</dd>
+    </dl>
+  </section>
+</main>
+</div>
+<script>
+// LED demo: mimic the command path from phone to board.
+const bulb = document.getElementById('bulb');
+const log = document.getElementById('log');
+document.querySelectorAll('[data-cmd]').forEach(button => button.addEventListener('click', () => {
+  const on = button.dataset.cmd === 'on';
+  bulb.classList.toggle('lit', on);
+  bulb.setAttribute('aria-label', on ? 'LED is on' : 'LED is off');
+  log.innerHTML = `HC-05 received: "light ${button.dataset.cmd}"<br>UART sent to Arduino<br>LED is now ${on ? 'ON' : 'OFF'}`;
+}));
+
+if ('IntersectionObserver' in window) {
+  // Highlight the menu item for the section on screen.
+  const links = document.querySelectorAll('nav a');
+  const spy = new IntersectionObserver(entries => entries.forEach(e => {
+    if (e.isIntersecting) links.forEach(a => a.classList.toggle('on', a.hash === '#' + e.target.id));
+  }), { rootMargin: '-30% 0px -60% 0px' });
+
+  // Fade sections in once.
+  const fade = new IntersectionObserver(entries => entries.forEach(e => {
+    if (e.isIntersecting) { e.target.classList.remove('reveal'); fade.unobserve(e.target); }
+  }));
+
+  document.querySelectorAll('main section[id]').forEach(s => {
+    s.classList.add('reveal'); spy.observe(s); fade.observe(s);
+  });
+}
+</script>
+</body>
+</html>
